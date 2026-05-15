@@ -1,0 +1,43 @@
+<div class="form-container">
+  <div class="form-header">
+    <h2>Add New User</h2>
+    <button class="btn-close" (click)="onClose()">✕</button>
+  </div>
+
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input id="name" type="text" formControlName="name" placeholder="Enter name">
+      <span class="error" *ngIf="userForm.get('name')?.touched && userForm.get('name')?.invalid">
+        Name required hai (min 2 characters)
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" placeholder="Enter email">
+      <span class="error" *ngIf="userForm.get('email')?.touched && userForm.get('email')?.invalid">
+        Valid email daalo
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="role">Role</label>
+      <select id="role" formControlName="role">
+        <option value="" disabled>Select role</option>
+        <option value="Admin">Admin</option>
+        <option value="Editor">Editor</option>
+        <option value="Viewer">Viewer</option>
+      </select>
+      <span class="error" *ngIf="userForm.get('role')?.touched && userForm.get('role')?.invalid">
+        Role select karo
+      </span>
+    </div>
+
+    <button type="submit" class="btn-submit" [disabled]="userForm.invalid">
+      Add User
+    </button>
+
+  </form>
+</div>
